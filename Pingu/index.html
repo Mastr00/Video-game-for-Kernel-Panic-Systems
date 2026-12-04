@@ -4,12 +4,12 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Aide Pingu à rétablir la transmission en rebondissant sur les éléments HTML de la page.">
-        <title>Pingu — Le pingouin prend la page !</title>
+        <title>Pingu — Relais polaire</title>
         <link rel="icon" href="assets/pingu-pixel.png" type="image/png">
         <link rel="stylesheet" href="css/reset.css">
         <link rel="stylesheet" href="css/ux.css">
         <link rel="stylesheet" href="css/game.css">
-        <script src="js/player.js" defer></script>
+        <script src="js/player.js" type="module"></script>
     </head>
     <body class="pingu-page">
         <header class="site-header">
@@ -24,21 +24,14 @@
 
         <main class="page-width">
             <section class="intro" aria-labelledby="titre">
-                <p class="eyebrow">Nuit de l’Info 2026 <span aria-hidden="true">/</span> Kernel Panic Systems</p>
-                <h1 id="titre">Le pingouin <em>prend la page !</em></h1>
-                <p class="intro-copy">La transmission est coupée. Avec Pingu, grimpe sur les éléments HTML, récupère trois balises et rallume le relais.</p>
+                <h1 id="titre">Relais polaire</h1>
+                <p class="intro-copy">Grimpe sur les éléments HTML, récupère trois balises, puis rallume le relais.</p>
             </section>
 
-            <section class="pingu-game" id="pingu-game" aria-labelledby="titre-relais">
+            <section class="pingu-game" id="pingu-game" aria-label="Relais polaire">
                 <div class="game-header">
-                    <div class="game-name">
-                        <span class="signal-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <h2 id="titre-relais">Relais polaire</h2>
-                    </div>
-                    <div class="beacon-meter">
-                        <span class="meter-lights" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <span id="beacon-count">0 / 3 balises</span>
-                    </div>
+                    <span id="transmission-state" class="transmission">Signal coupé</span>
+                    <span id="beacon-count" class="beacon-meter">0 / 3 balises</span>
                 </div>
 
                 <div class="game-field" tabindex="0" role="group" aria-label="Terrain de jeu de Pingu" aria-describedby="game-status game-keys">
@@ -78,15 +71,10 @@
                         <img id="pingu" src="assets/pingu-pixel.png" alt="Pingu" width="48" height="54" draggable="false">
                     </div>
 
-                    <div class="transmission" aria-hidden="true">
-                        <i></i>
-                        <span id="transmission-state">Transmission coupée</span>
-                    </div>
                     <div class="game-win" hidden>
                         <div class="win-panel">
                             <img src="assets/pingu-pixel.png" alt="" width="48" height="54">
                             <h3>Transmission rétablie !</h3>
-                            <p>Pingu a rallumé le relais.</p>
                             <button class="game-button" type="button" data-replay>Rejouer</button>
                         </div>
                     </div>

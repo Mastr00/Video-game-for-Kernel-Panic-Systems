@@ -1,57 +1,76 @@
 .pingu-page {
-    --ink: #172e2b;
-    --muted: #4b625c;
-    --line: #d7e5df;
-    --green: #245c48;
-    --lime: #d7f685;
+    --paper: #f5f0e5;
+    --panel: #fffaf1;
+    --ink: #29231f;
+    --muted: #62574c;
+    --line: #bfb2a2;
+    --accent: #863d2b;
+    --green: #2d6048;
     --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    --serif: Georgia, "Times New Roman", serif;
     width: auto;
     height: auto;
     min-height: 100vh;
-    background: #f3f8f5;
+    background: var(--paper);
     color: var(--ink);
-    font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+    font: 1rem/1.5 system-ui, sans-serif;
 }
 
 .page-width {
-    width: min(1120px, calc(100% - 48px));
+    width: min(1120px, calc(100% - clamp(24px, 6vw, 72px)));
     margin-inline: auto;
 }
 
-.site-header {
-    border-bottom: 1px solid var(--line);
-    background: #fbfdfa;
+.site-header-inner,
+.game-header,
+.game-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 20px;
 }
 
 .site-header-inner {
-    display: flex;
-    min-height: 65px;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    min-height: 58px;
+    border-bottom: 1px solid var(--line);
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 1.18rem;
-    font-weight: 750;
-    letter-spacing: -.025em;
+    gap: 9px;
+    color: var(--accent);
+    font: 1.65rem/1 var(--serif);
 }
 
-.brand-mark {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border-radius: 10px;
-    background: #dff0e5;
-}
-
-.brand-mark img,
+.brand img,
 .win-panel img {
     image-rendering: pixelated;
+}
+
+.challenge-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--accent);
+    font-size: .88rem;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+}
+
+.intro {
+    padding-block: clamp(24px, 4vw, 38px) 20px;
+}
+
+.intro h1 {
+    font: 400 clamp(2.4rem, 5vw, 4.7rem)/1.04 var(--serif);
+    letter-spacing: -.055em;
+}
+
+.intro-copy {
+    max-width: 62ch;
+    margin-top: 9px;
+    color: var(--muted);
 }
 
 .is-arcade .site-header,
@@ -63,156 +82,58 @@
     padding-block: 12px;
 }
 
-.challenge-link {
-    padding-block: 8px;
-    color: var(--green);
-    font-size: .9rem;
-    font-weight: 650;
-    text-underline-offset: 4px;
-}
-
-.challenge-link:hover {
-    text-decoration: underline;
-}
-
-.intro {
-    padding-block: clamp(26px, 4vw, 44px) 23px;
-}
-
-.eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 12px;
-    color: var(--green);
-    font: 700 .8125rem/1.4 var(--mono);
-    letter-spacing: .055em;
-    text-transform: uppercase;
-}
-
-.eyebrow span {
-    color: #638377;
-}
-
-.intro h1 {
-    margin-block: 8px 11px;
-    font-size: clamp(2.4rem, 5.2vw, 4.4rem);
-    font-weight: 800;
-    letter-spacing: -.066em;
-    line-height: 1.02;
-}
-
-.intro h1 em {
-    display: inline-block;
-    color: var(--green);
-    font-style: normal;
-}
-
-.intro-copy {
-    max-width: 700px;
-    color: var(--muted);
-    font-size: 1.08rem;
-}
-
 .pingu-game {
-    margin-block-end: 32px;
-    border: 1px solid var(--line);
-    border-radius: 17px;
-    background: #fbfdfa;
-    box-shadow: 0 15px 35px #21443612;
+    margin-bottom: 22px;
+    border-block: 1px solid var(--line);
 }
 
 .game-header,
 .game-footer {
-    display: flex;
-    justify-content: space-between;
+    padding: 10px clamp(8px, 1.6vw, 16px);
+}
+
+.transmission,
+.beacon-meter {
+    font: 650 .85rem/1.4 var(--mono);
+}
+
+.transmission {
+    display: inline-flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
+    gap: 8px;
 }
 
-.game-name,
-.beacon-meter,
-.meter-lights {
-    display: flex;
-    align-items: center;
+.transmission::before {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    content: "";
 }
 
-.game-name {
-    gap: 11px;
-}
-
-.game-name h2 {
-    font-size: 1.1rem;
-    font-weight: 740;
-    letter-spacing: -.022em;
-}
-
-.signal-icon {
-    display: flex;
-    width: 32px;
-    height: 32px;
-    justify-content: center;
-    align-items: end;
-    gap: 3px;
-    padding-bottom: 8px;
-    border-radius: 8px;
-    background: #e0f0e5;
-}
-
-.signal-icon i {
-    width: 3px;
-    border-radius: 2px;
+.is-won .transmission::before {
     background: var(--green);
 }
 
-.signal-icon i:nth-child(1) { height: 5px; }
-.signal-icon i:nth-child(2) { height: 10px; }
-.signal-icon i:nth-child(3) { height: 15px; }
-
 .beacon-meter {
-    gap: 12px;
+    font-variant-numeric: tabular-nums;
     color: var(--green);
-    font: 700 .875rem/1.25 var(--mono);
     white-space: nowrap;
 }
 
-.meter-lights {
-    gap: 6px;
-}
-
-.meter-lights i {
-    width: 10px;
-    height: 10px;
-    transform: rotate(45deg);
-    border: 1px solid #698c7a;
-    border-radius: 2px;
-    background: #e7f2eb;
-}
-
-.meter-lights .is-lit {
-    border-color: #54712c;
-    background: #adcf5c;
-}
-
-.game-guide {
-    min-width: 0;
-}
-
 #game-status {
-    margin-bottom: 7px;
-    color: var(--ink);
-    font-size: .94rem;
+    margin: 0 0 5px;
+    font-size: .92rem;
     font-weight: 650;
 }
 
 .game-keys {
     display: flex;
     flex-wrap: wrap;
-    column-gap: 16px;
-    row-gap: 7px;
+    gap: 6px 14px;
+    padding: 0;
+    margin: 0;
     color: var(--muted);
-    font-size: .875rem;
+    font-size: .85rem;
 }
 
 .game-keys li {
@@ -221,42 +142,34 @@
 
 .game-keys kbd {
     display: inline-block;
-    min-width: 24px;
-    padding: 1px 5px;
+    min-width: 21px;
+    padding-inline: 5px;
     border: 1px solid var(--line);
-    border-bottom-width: 2px;
-    border-radius: 5px;
-    background: #f0f7f2;
-    color: var(--ink);
+    background: var(--panel);
     text-align: center;
-    font: 650 .81rem/1.35 var(--mono);
+    font: 600 .8rem/1.5 var(--mono);
+}
+
+.game-button,
+.touch-controls button {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    font-weight: 650;
 }
 
 .game-button {
-    min-height: 44px;
-    padding: 9px 18px;
-    border: 1px solid #244e40;
-    border-radius: 9px;
-    background: var(--lime);
-    color: #202c18;
-    font-weight: 750;
+    background: var(--accent);
+    color: #fffaf1;
     white-space: nowrap;
-    box-shadow: 0 2px 0 #244e40;
 }
 
 .game-button:hover {
-    background: #c8ec6b;
+    background: #64291b;
 }
 
-.game-button:active {
-    transform: translateY(2px);
-    box-shadow: none;
-}
-
-.pingu-page a:focus-visible,
-.pingu-game button:focus-visible,
-.pingu-game .game-field:focus-visible {
-    outline: 3px solid #56875a;
+:focus-visible {
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
 
@@ -265,37 +178,32 @@
 }
 
 .noscript {
-    padding: 0 20px 14px;
+    padding-block: 0 12px;
 }
 
 @media (max-width: 640px), (pointer: coarse) {
     .touch-controls {
         display: flex;
         justify-content: space-between;
-        gap: 14px;
-        padding: 12px 14px 2px;
+        gap: 10px;
+        padding: 10px 8px 0;
     }
 
     .touch-direction {
         display: flex;
-        gap: 8px;
+        gap: 6px;
     }
 
     .touch-controls button {
-        min-width: 52px;
-        min-height: 48px;
-        padding-inline: 12px;
-        border: 1px solid #a9c5b7;
-        border-radius: 9px;
-        background: #e3f0e7;
+        min-width: 48px;
+        background: var(--panel);
         color: var(--ink);
-        font-weight: 750;
         touch-action: none;
         user-select: none;
     }
 
     .touch-controls button:active {
-        background: #cbdfd0;
+        background: #e6dac9;
     }
 }
 
@@ -306,31 +214,8 @@
 }
 
 @media (max-width: 640px) {
-    .page-width {
-        width: calc(100% - 28px);
-    }
-
-    .intro {
-        padding-block: 26px 21px;
-    }
-
-    .game-header,
     .game-footer {
-        gap: 10px;
-        padding: 12px 14px;
-    }
-
-    .game-footer {
+        flex-wrap: wrap;
         align-items: flex-start;
-    }
-
-    .beacon-meter {
-        gap: 9px;
-        font-size: .8rem;
-    }
-
-    .meter-lights i {
-        width: 8px;
-        height: 8px;
     }
 }

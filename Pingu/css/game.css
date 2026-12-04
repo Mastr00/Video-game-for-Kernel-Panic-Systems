@@ -24,35 +24,6 @@
     image-rendering: pixelated;
 }
 
-.pingu-game .transmission {
-    position: absolute;
-    top: 16px;
-    left: 18px;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 7px 10px;
-    border: 1px solid #62878080;
-    border-radius: 6px;
-    background: #102831;
-    color: #e0efe8;
-    font: 600 .8125rem/1.2 var(--mono);
-    pointer-events: none;
-}
-
-.pingu-game .transmission i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ffa589;
-    box-shadow: 0 0 7px #ffa58980;
-}
-
-.pingu-game .is-won .transmission i {
-    background: #d7f685;
-    box-shadow: 0 0 7px #d7f68580;
-}
-
 .pingu-game .platform {
     position: absolute;
     display: grid;
@@ -63,11 +34,10 @@
     padding: 6px 11px;
     border: 1px solid #628a86;
     border-top: 3px solid #a0ded0;
-    border-radius: 7px;
     background: #25494e;
     color: #f2faf6;
     text-align: left;
-    box-shadow: 0 5px 0 #10262c, 0 10px 20px #061b2b50;
+    box-shadow: 0 4px 0 #10262c;
 }
 
 .pingu-game .html-tag {
@@ -125,7 +95,7 @@
     border-color: #9279aa;
     border-top-color: #dec3fb;
     background: #443658;
-    box-shadow: 0 5px 0 #26203c, 0 10px 20px #061b2b50;
+    box-shadow: 0 4px 0 #26203c;
 }
 
 .pingu-game .spring-pad .html-tag {
@@ -153,7 +123,6 @@
     width: 100%;
     min-height: 35px;
     padding: 4px;
-    border-radius: 5px;
     background: #def88e;
     color: #23341e;
     font-size: .84rem;
@@ -260,7 +229,6 @@
 .pingu-game .win-panel {
     padding: 18px 24px 22px;
     border: 1px solid #638d81;
-    border-radius: 12px;
     background: #1d383d;
     color: #f2f9f2;
     text-align: center;
@@ -271,11 +239,7 @@
 }
 
 .pingu-game .win-panel h3 {
+    margin-bottom: 14px;
     font-size: 1.38rem;
     line-height: 1.2;
-}
-
-.pingu-game .win-panel p {
-    margin: 7px 0 14px;
-    color: #c2ded4;
 }
