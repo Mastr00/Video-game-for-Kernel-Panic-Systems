@@ -1,4 +1,13 @@
-.pingu-game .game-field {
+.pingu-game .shy-fish {
+    position: absolute;
+    z-index: 3;
+    width: 33px;
+    height: 15px;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.game-field {
     position: relative;
     isolation: isolate;
     overflow: hidden;

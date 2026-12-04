@@ -1,6 +1,7 @@
 import { createControls } from "./controls.mjs";
 import { STEP_MS } from "./physics.mjs";
 import { LEVELS } from "./levels.mjs";
+import { mountFish } from "./shy-fish.mjs";
 import { mountCourse } from "./course.mjs";
 import { LEVELS_KEY, loadProgress, recordWin, shareProgress, tellMuseum } from "./progress.mjs";
 
@@ -108,6 +109,10 @@ function update() {
         message = checkpoint === spawn ? "Retour au départ." : "Retour au point de reprise.";
         if (collected.size) message += " Tes balises sont conservées.";
     }
+    if (course.fish?.tick(physics.player)) {
+        course.fish = null;
+        message = "Le poisson est revenu de lui-même. Il porte un badge du musée.";
+    }
     paintStatus();
 }
 
@@ -168,6 +173,7 @@ function selectLevel(index) {
     stopGame();
     levelIndex = index;
     course = mountCourse(world, initialTerrain, LEVELS[index]);
+    course.fish = mountFish(world, LEVELS[index], course.spawn);
     renderLevelSelect();
     showReady();
     resize();
