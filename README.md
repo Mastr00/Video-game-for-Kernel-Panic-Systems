@@ -13,7 +13,13 @@ Cette branche `solo` est publiée sur le compte Mastr00. Faites vos modification
 
 Cliquez sur **Jouer**. Les flèches **gauche** et **droite** déplacent Tux, **Espace** le fait sauter et **E** active le relais après la collecte des trois balises. Sur téléphone, utilisez les commandes tactiles.
 
-La marche intermédiaire sert de point de reprise. Après une chute, les balises déjà récupérées restent acquises. Le tremplin donne accès au relais final.
+Les trois niveaux s’ouvrent dans l’ordre.
+
+1. **Relais polaire** se termine par un saut depuis le tremplin.
+2. **Station du blizzard** fait passer du mât météo à la passerelle, puis au relais de la station.
+3. **Antenne des ombres** demande deux sauts au tremplin, dont un vers le balcon de service.
+
+Après une chute, les balises déjà récupérées restent acquises. Les victoires sont sauvegardées dans le navigateur. Au musée, terminer les trois niveaux et ouvrir toutes les pages du journal débloque un passage depuis la borne.
 
 ## Lancer le jeu en local
 
@@ -32,9 +38,11 @@ L’application s’exécute dans le navigateur et GitHub Pages la publie depuis
 | Éléments du parcours et interface | [Pingu/index.html](Pingu/index.html) |
 | Placement et aspect des plateformes | [game.css](Pingu/css/game.css) |
 | Interface, écran tactile et mode arcade | [ux.css](Pingu/css/ux.css) |
+| Parcours des nouveaux niveaux | [levels.mjs](Pingu/js/levels.mjs) |
 | Collisions, sauts, balises et reprise | [physics.mjs](Pingu/js/physics.mjs) |
 | Commandes clavier et tactiles | [controls.mjs](Pingu/js/controls.mjs) |
 | Mesure du terrain, caméra, progression et victoire | [player.js](Pingu/js/player.js) |
+| Labyrinthe, rendu et poursuite | [Pingu/cave](Pingu/cave) |
 | Sprites et illustrations | [Pingu/assets](Pingu/assets) |
 
 Un élément de terrain porte l’attribut `data-platform`. Le jeu mesure ses dimensions au chargement pour calculer les collisions. Les sprites sont affichés en pixels nets par le CSS.
@@ -48,5 +56,5 @@ Le sprite est une adaptation pixel art du Tux original dessiné par Larry Ewing 
 Avec Node.js 18 ou une version ultérieure, depuis la racine du dépôt.
 
 ```sh
-node --test Pingu/tests/physics.test.mjs
+node --test Pingu/tests/physics.test.mjs Pingu/tests/campaign.test.mjs
 ```

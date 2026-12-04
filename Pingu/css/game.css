@@ -243,3 +243,73 @@
     font-size: 1.38rem;
     line-height: 1.2;
 }
+
+.game-level {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 7px;
+}
+
+.game-level select {
+    max-width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #87968e;
+    background: var(--paper, #f3eee1);
+    color: #242927;
+}
+
+.game-world[data-course="blizzard"] {
+    background-image:
+        radial-gradient(circle, #f4ffffb0 0 1px, transparent 2px),
+        radial-gradient(circle, #d7edfc91 0 1px, transparent 2px),
+        linear-gradient(120deg, #93c9e991, #6ea5c419),
+        url("../assets/relais-polaire.webp");
+    background-size: 41px 37px, 71px 67px, 100% 100%, 100% 100%;
+    background-position: 0 0, 15px 3px, center, center;
+}
+
+.game-world[data-course="blizzard"] .platform {
+    border-color: #9dbacb;
+    border-top-color: #e6f5ff;
+    background-color: #2a4357;
+}
+
+.game-world[data-course="shadow"] {
+    background-image:
+        linear-gradient(130deg, #160e263b, #240f35ce),
+        url("../assets/relais-polaire.webp");
+}
+
+.game-world[data-course="shadow"] .platform {
+    border-color: #a38bad;
+    border-top-color: #e8c1f3;
+    background-color: #3a2846;
+}
+
+.game-world[data-course] .platform.is-checkpoint {
+    border-top-color: #d7f685;
+    background-color: #385840;
+}
+
+.win-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+@media (max-width: 520px) {
+    .game-header {
+        flex-wrap: wrap;
+    }
+
+    .game-level {
+        flex-basis: 100%;
+    }
+
+    .game-level select {
+        flex: 1;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#201a13">
+    <title>Sous-sol 01 · Mémoria</title>
+    <link rel="stylesheet" href="cave.css">
+    <script type="module" src="cave.mjs"></script>
+</head>
+<body>
+    <main>
+        <header class="station">
+            <div class="location"><span class="lamp" aria-hidden="true"></span><h1>Sous-sol 01</h1></div>
+            <button type="button" id="leave">Retour à la borne</button>
+        </header>
+        <div class="view">
+            <canvas id="cave" width="424" height="240" tabindex="0" aria-label="Vue du labyrinthe à la première personne" aria-describedby="instruction"></canvas>
+            <div class="screen" id="screen">
+                <div class="card">
+                    <p class="label">Mémoria · Accès de service</p>
+                    <h2 id="screen-title">Accès verrouillé</h2>
+                    <p id="screen-detail">Termine les trois niveaux et remplis le journal du musée. Reviens ensuite à la borne.</p>
+                    <button class="primary" type="button" id="start" hidden>Descendre</button>
+                    <a id="museum-link" href="https://mastr00.github.io/Defi-de-la-Nuit-de-l-info-2026/">Retour au musée</a>
+                </div>
+            </div>
+            <span class="crosshair" aria-hidden="true">+</span>
+        </div>
+        <div class="console">
+            <div>
+                <p id="objective" aria-live="polite">Disjoncteur coupé</p>
+                <p class="help" id="instruction">ZQSD ou WASD pour marcher, ← → pour tourner, E pour agir. Linus te suit.</p>
+            </div>
+            <button type="button" id="action" disabled><kbd>E</kbd> Réarmer</button>
+        </div>
+        <div class="pad" aria-label="Commandes tactiles">
+            <button type="button" data-move="left" aria-label="Tourner à gauche">↶</button>
+            <button type="button" data-move="forward" aria-label="Avancer">↑</button>
+            <button type="button" data-move="back" aria-label="Reculer">↓</button>
+            <button type="button" data-move="right" aria-label="Tourner à droite">↷</button>
+        </div>
+    </main>
+</body>
+</html>

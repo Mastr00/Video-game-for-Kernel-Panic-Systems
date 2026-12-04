@@ -33,6 +33,7 @@
 
             <section class="pingu-game" id="pingu-game" aria-label="Relais polaire">
                 <div class="game-header">
+                    <label class="game-level" for="level-select">Niveau <select id="level-select"></select></label>
                     <span id="transmission-state" class="transmission">Signal coupé</span>
                     <span id="beacon-count" class="beacon-meter">0 / 3 balises</span>
                 </div>
@@ -57,11 +58,11 @@
                                 <strong>Marche haute</strong>
                             </li>
                         </ul>
-                        <button class="platform spring-pad" id="pingu-spring" type="button" data-platform disabled>
+                        <button class="platform spring-pad" id="pingu-spring" type="button" data-platform data-spring disabled>
                             <span class="html-tag">&lt;button&gt;</span>
                             <strong>Tremplin</strong>
                         </button>
-                        <form class="platform relay-pad" id="pingu-relay" aria-label="Relais final" data-platform>
+                        <form class="platform relay-pad" id="pingu-relay" aria-label="Relais final" data-platform data-relay>
                             <span class="antenna" aria-hidden="true"></span>
                             <span class="html-tag">&lt;form&gt;</span>
                             <button class="relay-submit" type="submit" disabled>Activer</button>
@@ -77,8 +78,11 @@
                     <div class="game-win" hidden>
                         <div class="win-panel">
                             <img src="assets/tux-pixel.png" alt="" width="48" height="54">
-                            <h3>Transmission rétablie !</h3>
-                            <button class="game-button" type="button" data-replay>Rejouer</button>
+                            <h3 id="game-win-title">Transmission rétablie !</h3>
+                            <div class="win-actions">
+                                <button class="game-button" type="button" data-next-level hidden>Niveau suivant</button>
+                                <button class="game-button" type="button" data-replay>Rejouer</button>
+                            </div>
                         </div>
                     </div>
                 </div>

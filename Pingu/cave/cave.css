@@ -1,0 +1,88 @@
+:root {
+    color-scheme: dark;
+    font: 16px/1.45 system-ui, sans-serif;
+    background: #211b15;
+    color: #f3e7cb;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, a { color: inherit; }
+button {
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 1px solid #aa8f64;
+    background: #2d251c;
+    font: inherit;
+    cursor: pointer;
+}
+button:disabled { opacity: 0.55; cursor: default; }
+button:focus-visible, a:focus-visible, canvas:focus-visible {
+    outline: 2px solid #ffdb82;
+    outline-offset: 3px;
+}
+
+main {
+    display: grid;
+    grid-template-rows: auto minmax(150px, 1fr) auto auto;
+    width: min(940px, 100%);
+    height: 100dvh;
+    margin: 0 auto;
+    padding: 12px;
+}
+.station, .console {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 8px;
+}
+.location { display: flex; align-items: center; gap: 9px; }
+.lamp { width: 9px; height: 9px; background: #e48655; box-shadow: 0 0 12px #ec845977; }
+body[data-power] .lamp { background: #c9dfa1; box-shadow: 0 0 12px #bde27c77; }
+h1 { margin: 0; font: bold 1.12rem/1.1 monospace; }
+.view { position: relative; min-height: 0; border: 1px solid #816949; background: #18140f; }
+canvas { display: block; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; touch-action: none; }
+.crosshair {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #eee1b6bb;
+    font-family: monospace;
+    pointer-events: none;
+}
+.screen {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    background: #1d140f9c;
+}
+.card { max-width: 425px; border: 1px solid #9a8056; background: #211910; padding: clamp(12px, 3vw, 26px); }
+.label { color: #dbb984; font: 0.72rem/1.3 monospace; text-transform: uppercase; }
+h2 { margin: 4px 0 8px; font: 500 clamp(1.38rem, 3.6vw, 2.45rem)/1 Georgia, serif; }
+p { margin: 0; }
+.primary { margin-top: 12px; background: #f0cb78; border-color: #f0cb78; color: #271b12; font-weight: 650; }
+#museum-link { display: inline-block; margin-top: 10px; text-underline-offset: 3px; }
+#objective { color: #ffda8b; }
+.help { margin-top: 2px; color: #d7c6a9; font-size: 0.82rem; }
+kbd { font: 0.9rem monospace; }
+.pad { display: none; }
+
+@media (pointer: coarse), (max-width: 720px) {
+    .pad { display: flex; justify-content: center; gap: 8px; touch-action: none; }
+    .pad button { width: 54px; font-size: 1.14rem; }
+    .station, .console { padding-block: 5px; }
+}
+
+@media (max-width: 450px) {
+    main { padding: 6px; }
+    #leave { font-size: 0.8rem; }
+    .card { font-size: 0.86rem; }
+    .help { font-size: 0.74rem; }
+    .card .label { display: none; }
+}
