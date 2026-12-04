@@ -20,34 +20,8 @@
     height: 400px;
     overflow: hidden;
     transform-origin: top left;
-    background:
-        radial-gradient(ellipse at 74% -30%, #2e6559 0, transparent 63%),
-        linear-gradient(160deg, #102634 2%, #173941 65%, #0c202a);
-}
-
-.pingu-game .landscape,
-.pingu-game .sky-details {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.pingu-game .sky-details {
-    background:
-        radial-gradient(circle at 17% 32%, #9adecb 0 1px, transparent 2px),
-        radial-gradient(circle at 30% 16%, #b1dec9 0 1px, transparent 2px),
-        radial-gradient(circle at 48% 11%, #cfe7d2 0 1px, transparent 2px),
-        radial-gradient(circle at 62% 24%, #a4d5ba 0 1px, transparent 2px),
-        radial-gradient(circle at 77% 33%, #a4d5ba 0 1px, transparent 2px),
-        radial-gradient(circle at 88% 18%, #d2e8d0 0 1px, transparent 2px),
-        radial-gradient(circle at 93% 51%, #a4d5ba 0 1px, transparent 2px),
-        radial-gradient(circle at 1px 1px, #b6e4d326 1px, transparent 1.5px) 0 0 / 24px 24px;
-}
-
-.pingu-game .landscape {
-    background: linear-gradient(180deg, #315c5e, #112832);
-    clip-path: polygon(0 84%, 8% 72%, 16% 85%, 25% 63%, 31% 75%, 35% 68%, 44% 88%, 55% 75%, 64% 88%, 75% 63%, 81% 75%, 89% 78%, 97% 66%, 100% 69%, 100% 100%, 0 100%);
-    opacity: .63;
+    background: #193744 url("../assets/relais-polaire.webp") center / 100% 100% no-repeat;
+    image-rendering: pixelated;
 }
 
 .pingu-game .transmission {
@@ -231,13 +205,9 @@
 }
 
 .pingu-game .beacon::before {
-    width: 15px;
-    height: 15px;
-    transform: rotate(45deg);
-    border: 2px solid #fff9bb;
-    border-radius: 3px;
-    background: #ddf88b;
-    box-shadow: 0 0 0 4px #d5f48b30, 0 0 16px #dbf7898c;
+    width: 24px;
+    height: 24px;
+    background: url("../assets/balise-pixel.png") center / contain no-repeat;
     content: "";
 }
 
@@ -270,7 +240,7 @@
     max-width: none;
     user-select: none;
     pointer-events: none;
-    filter: drop-shadow(0 2px 5px #070d18b0);
+    filter: drop-shadow(0 2px 0 #070d18b0);
 }
 
 .pingu-game #pingu.faces-left {

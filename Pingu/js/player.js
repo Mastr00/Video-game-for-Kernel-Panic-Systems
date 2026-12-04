@@ -2,6 +2,8 @@
     const game = document.querySelector("#pingu-game");
     if (!game) return;
 
+    if (window.self !== window.top) document.body.classList.add("is-arcade");
+
     const field = game.querySelector(".game-field");
     const world = game.querySelector("#game-world");
     const pingu = game.querySelector("#pingu");

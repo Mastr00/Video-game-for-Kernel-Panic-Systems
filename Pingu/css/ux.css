@@ -49,6 +49,20 @@
     background: #dff0e5;
 }
 
+.brand-mark img,
+.win-panel img {
+    image-rendering: pixelated;
+}
+
+.is-arcade .site-header,
+.is-arcade .intro {
+    display: none;
+}
+
+.is-arcade main {
+    padding-block: 12px;
+}
+
 .challenge-link {
     padding-block: 8px;
     color: var(--green);

@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="Aide Pingu à rétablir la transmission en rebondissant sur les éléments HTML de la page.">
         <title>Pingu — Le pingouin prend la page !</title>
-        <link rel="icon" href="assets/pingu.svg" type="image/svg+xml">
+        <link rel="icon" href="assets/pingu-pixel.png" type="image/png">
         <link rel="stylesheet" href="css/reset.css">
         <link rel="stylesheet" href="css/ux.css">
         <link rel="stylesheet" href="css/game.css">
@@ -15,7 +15,7 @@
         <header class="site-header">
             <div class="page-width site-header-inner">
                 <div class="brand">
-                    <span class="brand-mark"><img src="assets/pingu.svg" alt="" width="24" height="27"></span>
+                    <span class="brand-mark"><img src="assets/pingu-pixel.png" alt="" width="24" height="27"></span>
                     <span>Pingu</span>
                 </div>
                 <a class="challenge-link" href="https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326">Énoncé du défi</a>
@@ -43,9 +43,6 @@
 
                 <div class="game-field" tabindex="0" role="group" aria-label="Terrain de jeu de Pingu" aria-describedby="game-status game-keys">
                     <div id="game-world" class="game-world">
-                        <div class="landscape" aria-hidden="true"></div>
-                        <div class="sky-details" aria-hidden="true"></div>
-
                         <header class="platform launch-pad" data-platform data-spawn>
                             <span class="html-tag">&lt;header&gt;</span>
                             <strong>Point de départ</strong>
@@ -78,7 +75,7 @@
                         <span class="beacon beacon-two" data-beacon aria-hidden="true"></span>
                         <span class="beacon beacon-three" data-beacon aria-hidden="true"></span>
 
-                        <img id="pingu" src="assets/pingu.svg" alt="Pingu" width="48" height="54" draggable="false">
+                        <img id="pingu" src="assets/pingu-pixel.png" alt="Pingu" width="48" height="54" draggable="false">
                     </div>
 
                     <div class="transmission" aria-hidden="true">
@@ -87,7 +84,7 @@
                     </div>
                     <div class="game-win" hidden>
                         <div class="win-panel">
-                            <img src="assets/pingu.svg" alt="" width="62" height="70">
+                            <img src="assets/pingu-pixel.png" alt="" width="48" height="54">
                             <h3>Transmission rétablie !</h3>
                             <p>Pingu a rallumé le relais.</p>
                             <button class="game-button" type="button" data-replay>Rejouer</button>
