@@ -2,12 +2,14 @@
 
 Tux, la mascotte de Linux, saute sur les vrais éléments HTML de la page, récupère trois balises et rallume le relais. Ce jeu a été réalisé pour le défi Kernel Panic Systems de la Nuit de l’Info 2026.
 
-- [Jouer avec Tux en ligne](https://maxime-santarelli.github.io/Video-game-for-Kernel-Panic-Systems/)
-- [Rejoindre la borne d’arcade du musée Mémoria](https://maxime-santarelli.github.io/Defi-de-la-Nuit-de-l-info-2026/)
+- [Jouer avec Tux en ligne](https://mastr00.github.io/Video-game-for-Kernel-Panic-Systems/)
+- [Rejoindre la borne d’arcade du musée Mémoria](https://mastr00.github.io/Defi-de-la-Nuit-de-l-info-2026/)
 
 ![Tux devant le parcours du Relais polaire, avec le compteur de balises](docs/captures/pingu.webp)
 
 ## Jouer
+
+Cette branche `solo` est publiée sur le compte Mastr00. Faites vos modifications sur cette branche et poussez vers `origin`. La branche `main` conserve la copie du dépôt d’équipe.
 
 Cliquez sur **Jouer**. Les flèches **gauche** et **droite** déplacent Tux, **Espace** le fait sauter et **E** active le relais après la collecte des trois balises. Sur téléphone, utilisez les commandes tactiles.
 
@@ -21,7 +23,7 @@ Depuis la racine du dépôt, servir les fichiers avec Python puis ouvrir [Relais
 python -m http.server 8000
 ```
 
-L’application s’exécute dans le navigateur et GitHub Pages la publie depuis la racine de `main`.
+L’application s’exécute dans le navigateur et GitHub Pages la publie depuis la racine de `solo`.
 
 ## Modifier le jeu
 

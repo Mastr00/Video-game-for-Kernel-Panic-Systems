@@ -1,3 +1,10 @@
+.site-header-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 16px;
+}
+
 .pingu-page {
     --paper: #f5f0e5;
     --panel: #fffaf1;
