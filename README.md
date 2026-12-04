@@ -1,15 +1,15 @@
-# Pingu · Relais polaire
+# Tux · Relais polaire
 
-Pingu saute sur les vrais éléments HTML de la page, récupère trois balises et rallume le relais. Ce jeu a été réalisé pour le défi Kernel Panic Systems de la Nuit de l’Info 2026.
+Tux, la mascotte de Linux, saute sur les vrais éléments HTML de la page, récupère trois balises et rallume le relais. Ce jeu a été réalisé pour le défi Kernel Panic Systems de la Nuit de l’Info 2026.
 
-- [Jouer à Pingu en ligne](https://maxime-santarelli.github.io/Video-game-for-Kernel-Panic-Systems/)
+- [Jouer avec Tux en ligne](https://maxime-santarelli.github.io/Video-game-for-Kernel-Panic-Systems/)
 - [Rejoindre la borne d’arcade du musée Mémoria](https://maxime-santarelli.github.io/Defi-de-la-Nuit-de-l-info-2026/)
 
-![Pingu devant le parcours du Relais polaire, avec le compteur de balises](docs/captures/pingu.webp)
+![Tux devant le parcours du Relais polaire, avec le compteur de balises](docs/captures/pingu.webp)
 
 ## Jouer
 
-Cliquez sur **Jouer**. Les flèches **gauche** et **droite** déplacent Pingu, **Espace** le fait sauter et **E** active le relais après la collecte des trois balises. Sur téléphone, utilisez les commandes tactiles.
+Cliquez sur **Jouer**. Les flèches **gauche** et **droite** déplacent Tux, **Espace** le fait sauter et **E** active le relais après la collecte des trois balises. Sur téléphone, utilisez les commandes tactiles.
 
 La marche intermédiaire sert de point de reprise. Après une chute, les balises déjà récupérées restent acquises. Le tremplin donne accès au relais final.
 
@@ -36,6 +36,10 @@ L’application s’exécute dans le navigateur et GitHub Pages la publie depuis
 | Sprites et illustrations | [Pingu/assets](Pingu/assets) |
 
 Un élément de terrain porte l’attribut `data-platform`. Le jeu mesure ses dimensions au chargement pour calculer les collisions. Les sprites sont affichés en pixels nets par le CSS.
+
+## Crédit du personnage
+
+Le sprite est une adaptation pixel art du Tux original dessiné par Larry Ewing avec The GIMP. [Image et autorisation de réutilisation](https://commons.wikimedia.org/wiki/File:Tux.png)
 
 ## Lancer les tests
 
