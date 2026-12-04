@@ -1,0 +1,311 @@
+.pingu-game .game-field {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 312px;
+    aspect-ratio: 960 / 400;
+    background: #132d35;
+    color: #e8f5f2;
+}
+
+.pingu-game .game-field:focus-visible {
+    outline-offset: -3px;
+}
+
+.pingu-game .game-world {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 960px;
+    height: 400px;
+    overflow: hidden;
+    transform-origin: top left;
+    background:
+        radial-gradient(ellipse at 74% -30%, #2e6559 0, transparent 63%),
+        linear-gradient(160deg, #102634 2%, #173941 65%, #0c202a);
+}
+
+.pingu-game .landscape,
+.pingu-game .sky-details {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pingu-game .sky-details {
+    background:
+        radial-gradient(circle at 17% 32%, #9adecb 0 1px, transparent 2px),
+        radial-gradient(circle at 30% 16%, #b1dec9 0 1px, transparent 2px),
+        radial-gradient(circle at 48% 11%, #cfe7d2 0 1px, transparent 2px),
+        radial-gradient(circle at 62% 24%, #a4d5ba 0 1px, transparent 2px),
+        radial-gradient(circle at 77% 33%, #a4d5ba 0 1px, transparent 2px),
+        radial-gradient(circle at 88% 18%, #d2e8d0 0 1px, transparent 2px),
+        radial-gradient(circle at 93% 51%, #a4d5ba 0 1px, transparent 2px),
+        radial-gradient(circle at 1px 1px, #b6e4d326 1px, transparent 1.5px) 0 0 / 24px 24px;
+}
+
+.pingu-game .landscape {
+    background: linear-gradient(180deg, #315c5e, #112832);
+    clip-path: polygon(0 84%, 8% 72%, 16% 85%, 25% 63%, 31% 75%, 35% 68%, 44% 88%, 55% 75%, 64% 88%, 75% 63%, 81% 75%, 89% 78%, 97% 66%, 100% 69%, 100% 100%, 0 100%);
+    opacity: .63;
+}
+
+.pingu-game .transmission {
+    position: absolute;
+    top: 16px;
+    left: 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 10px;
+    border: 1px solid #62878080;
+    border-radius: 6px;
+    background: #102831;
+    color: #e0efe8;
+    font: 600 .8125rem/1.2 var(--mono);
+    pointer-events: none;
+}
+
+.pingu-game .transmission i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffa589;
+    box-shadow: 0 0 7px #ffa58980;
+}
+
+.pingu-game .is-won .transmission i {
+    background: #d7f685;
+    box-shadow: 0 0 7px #d7f68580;
+}
+
+.pingu-game .platform {
+    position: absolute;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    gap: 3px;
+    min-height: 48px;
+    padding: 6px 11px;
+    border: 1px solid #628a86;
+    border-top: 3px solid #a0ded0;
+    border-radius: 7px;
+    background: #25494e;
+    color: #f2faf6;
+    text-align: left;
+    box-shadow: 0 5px 0 #10262c, 0 10px 20px #061b2b50;
+}
+
+.pingu-game .html-tag {
+    color: #afded1;
+    font: 600 .8125rem/1.1 var(--mono);
+}
+
+.pingu-game .platform strong {
+    overflow-wrap: anywhere;
+    font-size: .88rem;
+    line-height: 1.15;
+}
+
+.pingu-game .launch-pad {
+    top: 329px;
+    left: 34px;
+    width: 165px;
+    background: #2b524e;
+}
+
+.pingu-game .paragraph-pad {
+    top: 273px;
+    left: 229px;
+    width: 169px;
+}
+
+.pingu-game .steps {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.pingu-game .step-one {
+    top: 216px;
+    left: 420px;
+    width: 140px;
+}
+
+.pingu-game .step-one.is-checkpoint {
+    border-color: #81a653;
+    border-top-color: #d7f685;
+    background: #385840;
+}
+
+.pingu-game .step-two {
+    top: 165px;
+    left: 575px;
+    width: 118px;
+}
+
+.pingu-game .spring-pad {
+    top: 282px;
+    left: 713px;
+    width: 112px;
+    border-color: #9279aa;
+    border-top-color: #dec3fb;
+    background: #443658;
+    box-shadow: 0 5px 0 #26203c, 0 10px 20px #061b2b50;
+}
+
+.pingu-game .spring-pad .html-tag {
+    color: #e1ccf6;
+}
+
+.pingu-game .spring-pad:enabled:hover {
+    background: #5a4371;
+}
+
+.pingu-game .platform:disabled {
+    cursor: default;
+}
+
+.pingu-game .relay-pad {
+    top: 100px;
+    left: 830px;
+    width: 104px;
+    gap: 6px;
+    border-top-color: #d3dfac;
+    background: #304941;
+}
+
+.pingu-game .relay-submit {
+    width: 100%;
+    min-height: 35px;
+    padding: 4px;
+    border-radius: 5px;
+    background: #def88e;
+    color: #23341e;
+    font-size: .84rem;
+    font-weight: 750;
+}
+
+.pingu-game .relay-submit:disabled {
+    background: #465e51;
+    color: #e1e9df;
+    cursor: default;
+}
+
+.pingu-game .antenna {
+    position: absolute;
+    top: -32px;
+    right: 8px;
+    width: 18px;
+    height: 29px;
+    background: linear-gradient(#a7bba9, #a7bba9) center bottom / 2px 23px no-repeat;
+}
+
+.pingu-game .antenna::before {
+    position: absolute;
+    top: 0;
+    left: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d3dfac;
+    content: "";
+}
+
+.pingu-game .relay-pad.is-ready {
+    border-color: #def88e;
+}
+
+.pingu-game .is-ready .antenna::before {
+    background: #def88e;
+    box-shadow: 0 0 0 5px #def88e30, 0 0 15px #def88e;
+}
+
+.pingu-game .beacon {
+    position: absolute;
+    display: grid;
+    width: 33px;
+    height: 33px;
+    place-items: center;
+    pointer-events: none;
+}
+
+.pingu-game .beacon::before {
+    width: 15px;
+    height: 15px;
+    transform: rotate(45deg);
+    border: 2px solid #fff9bb;
+    border-radius: 3px;
+    background: #ddf88b;
+    box-shadow: 0 0 0 4px #d5f48b30, 0 0 16px #dbf7898c;
+    content: "";
+}
+
+.pingu-game .beacon-one {
+    top: 227px;
+    left: 295px;
+}
+
+.pingu-game .beacon-two {
+    top: 118px;
+    left: 617px;
+}
+
+.pingu-game .beacon-three {
+    top: 235px;
+    left: 753px;
+}
+
+.pingu-game .beacon[hidden] {
+    display: none;
+}
+
+.pingu-game #pingu {
+    position: absolute;
+    z-index: 1;
+    top: 275px;
+    left: 58px;
+    width: 48px;
+    height: 54px;
+    max-width: none;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 5px #070d18b0);
+}
+
+.pingu-game #pingu.faces-left {
+    transform: scaleX(-1);
+}
+
+.pingu-game .game-win:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 15px;
+    background: #10252dc9;
+}
+
+.pingu-game .win-panel {
+    padding: 18px 24px 22px;
+    border: 1px solid #638d81;
+    border-radius: 12px;
+    background: #1d383d;
+    color: #f2f9f2;
+    text-align: center;
+}
+
+.pingu-game .win-panel img {
+    margin: 0 auto 6px;
+}
+
+.pingu-game .win-panel h3 {
+    font-size: 1.38rem;
+    line-height: 1.2;
+}
+
+.pingu-game .win-panel p {
+    margin: 7px 0 14px;
+    color: #c2ded4;
+}

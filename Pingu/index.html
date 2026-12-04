@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Aide Pingu à rétablir la transmission en rebondissant sur les éléments HTML de la page.">
+        <title>Pingu — Le pingouin prend la page !</title>
+        <link rel="icon" href="assets/pingu.svg" type="image/svg+xml">
+        <link rel="stylesheet" href="css/reset.css">
+        <link rel="stylesheet" href="css/ux.css">
+        <link rel="stylesheet" href="css/game.css">
+        <script src="js/player.js" defer></script>
+    </head>
+    <body class="pingu-page">
+        <header class="site-header">
+            <div class="page-width site-header-inner">
+                <div class="brand">
+                    <span class="brand-mark"><img src="assets/pingu.svg" alt="" width="24" height="27"></span>
+                    <span>Pingu</span>
+                </div>
+                <a class="challenge-link" href="https://www.nuitdelinfo.com/defis/01a23610-d89d-7a23-9c3b-57ec4a00a326">Énoncé du défi</a>
+            </div>
+        </header>
+
+        <main class="page-width">
+            <section class="intro" aria-labelledby="titre">
+                <p class="eyebrow">Nuit de l’Info 2026 <span aria-hidden="true">/</span> Kernel Panic Systems</p>
+                <h1 id="titre">Le pingouin <em>prend la page !</em></h1>
+                <p class="intro-copy">La transmission est coupée. Avec Pingu, grimpe sur les éléments HTML, récupère trois balises et rallume le relais.</p>
+            </section>
+
+            <section class="pingu-game" id="pingu-game" aria-labelledby="titre-relais">
+                <div class="game-header">
+                    <div class="game-name">
+                        <span class="signal-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <h2 id="titre-relais">Relais polaire</h2>
+                    </div>
+                    <div class="beacon-meter">
+                        <span class="meter-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span id="beacon-count">0 / 3 balises</span>
+                    </div>
+                </div>
+
+                <div class="game-field" tabindex="0" role="group" aria-label="Terrain de jeu de Pingu" aria-describedby="game-status game-keys">
+                    <div id="game-world" class="game-world">
+                        <div class="landscape" aria-hidden="true"></div>
+                        <div class="sky-details" aria-hidden="true"></div>
+
+                        <header class="platform launch-pad" data-platform data-spawn>
+                            <span class="html-tag">&lt;header&gt;</span>
+                            <strong>Point de départ</strong>
+                        </header>
+                        <p class="platform paragraph-pad" data-platform>
+                            <span class="html-tag">&lt;p&gt;</span>
+                            <strong>Paragraphe</strong>
+                        </p>
+                        <ul class="steps" aria-label="Escalier de la liste HTML">
+                            <li class="platform step-one" data-platform data-checkpoint>
+                                <span class="html-tag">&lt;li&gt;</span>
+                                <strong>Point de reprise</strong>
+                            </li>
+                            <li class="platform step-two" data-platform>
+                                <span class="html-tag">&lt;li&gt;</span>
+                                <strong>Marche haute</strong>
+                            </li>
+                        </ul>
+                        <button class="platform spring-pad" id="pingu-spring" type="button" data-platform disabled>
+                            <span class="html-tag">&lt;button&gt;</span>
+                            <strong>Tremplin</strong>
+                        </button>
+                        <form class="platform relay-pad" id="pingu-relay" aria-label="Relais final" data-platform>
+                            <span class="antenna" aria-hidden="true"></span>
+                            <span class="html-tag">&lt;form&gt;</span>
+                            <button class="relay-submit" type="submit" disabled>Activer</button>
+                        </form>
+
+                        <span class="beacon beacon-one" data-beacon aria-hidden="true"></span>
+                        <span class="beacon beacon-two" data-beacon aria-hidden="true"></span>
+                        <span class="beacon beacon-three" data-beacon aria-hidden="true"></span>
+
+                        <img id="pingu" src="assets/pingu.svg" alt="Pingu" width="48" height="54" draggable="false">
+                    </div>
+
+                    <div class="transmission" aria-hidden="true">
+                        <i></i>
+                        <span id="transmission-state">Transmission coupée</span>
+                    </div>
+                    <div class="game-win" hidden>
+                        <div class="win-panel">
+                            <img src="assets/pingu.svg" alt="" width="62" height="70">
+                            <h3>Transmission rétablie !</h3>
+                            <p>Pingu a rallumé le relais.</p>
+                            <button class="game-button" type="button" data-replay>Rejouer</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="touch-controls" aria-label="Commandes tactiles">
+                    <div class="touch-direction">
+                        <button type="button" data-control="left" aria-label="Aller à gauche">←</button>
+                        <button type="button" data-control="right" aria-label="Aller à droite">→</button>
+                    </div>
+                    <button type="button" data-control="jump">Sauter</button>
+                </div>
+
+                <div class="game-footer">
+                    <div class="game-guide">
+                        <p id="game-status" role="status">Récupère les trois balises pour rallumer le relais.</p>
+                        <ul class="game-keys" id="game-keys" aria-label="Commandes clavier">
+                            <li><kbd>←</kbd> <kbd>→</kbd> Se déplacer</li>
+                            <li><kbd>Espace</kbd> Sauter</li>
+                            <li><kbd>E</kbd> Activer le relais</li>
+                        </ul>
+                    </div>
+                    <button class="game-button" type="button" data-start>Jouer</button>
+                </div>
+
+                <noscript><p class="noscript">Active JavaScript pour jouer avec Pingu.</p></noscript>
+            </section>
+        </main>
+    </body>
+</html>
